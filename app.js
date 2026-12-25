@@ -1,7 +1,7 @@
 /* 송쌤과학 사운드랩 · local browser processing only */
 (() => {
 'use strict';
-const APP_VERSION='2.0.0';
+const APP_VERSION='2.0.1';
 const UI=window.SongsamUI||{env:{mode:'alone'},urls:{},icon:()=>'',mount(){},toast(){},theme:{toggle(){const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('ssw-theme',r.dataset.theme)}catch{}}},link:{send(){return false},on(){},ready(){},handoff:async()=>({ok:false,message:'보내기를 쓸 수 없어요. 파일로 저장한 뒤 그 도구에서 열어 주세요.'})}};
 const HOST=window.songsamHost||null;
 let recordFromSystem=false; // 컴퓨터 소리 녹음(설치판)으로 시작할지: 'pending' → true → 녹음 시작 때 소모
@@ -439,7 +439,10 @@ else fetch('vendor/ffmpeg-core.wasm',{method:'HEAD',cache:'no-store'}).then(r=>{
 const onPages=location.hostname==='songsamscience.github.io';
 const TOOL_URLS={video:'moacut',mic:'record-lab',voice:'voice-studio',image:'image-editor',pdf:'pdf-editor',gif:'gif-studio',prompt:'Virtual-Lab-Creation'};
 if(onPages)for(const k in TOOL_URLS)UI.urls[k]=`../${TOOL_URLS[k]}/`;
-function openTool(id){if(UI.link.send('ss:navigate',{to:id}))return;window.open(`https://songsamscience.github.io/${TOOL_URLS[id]}/`,'_blank','noopener')}
+async function openTool(id){if(UI.link.send('ss:navigate',{to:id}))return;const url=`https://songsamscience.github.io/${TOOL_URLS[id]}/`;
+ // 아직 문을 열지 않은 도구면 빈 주소로 보내지 않고 알려 준다(같은 출처일 때만 미리 볼 수 있다).
+ if(onPages){const ok=await fetch(url,{method:'HEAD',cache:'no-store'}).then(r=>r.status!==404,()=>true);if(!ok){toast(`${UI.tool?.(id)?.name?.replace('송쌤과학 ','')||'그 도구'}은 준비하고 있어요. 문을 열면 이 단추로 바로 갈 수 있어요.`);return}}
+ window.open(url,'_blank','noopener')}
 const ssMark=id=>`<span class="ss-mark" data-ss-tool="${id}">${UI.icon(id)}</span>`;
 function sendDialog(){if(!activeSource||processing)return;const video=isVideo(output.format),ready=result&&!result.stale&&result.summary?.kind!=='video';
  modal('다른 도구로 보내기',`<p>지금 설정대로 만든 소리를 다른 도구로 바로 넘겨요. 내 컴퓨터에 따로 저장하지 않아도 돼요.</p><div class="send-list"><button class="ss-send" data-action="sendVideo">${ssMark('audio')}지금 소리<span class="ss-send__arrow">→</span>${ssMark('video')}비디오랩 소리 줄에 놓기</button></div><p class="tiny sub">${ready?`보낼 파일: ${esc(result.name)} · ${mb(result.size)}`:video?'영상으로 만드는 설정이라 MP3 소리로 바꿔 보내요.':`보낼 형식: ${esc(formatLabel(output.format))}${outputDetail()?` · ${esc(outputDetail())}`:''} · 누르면 소리를 만든 뒤 보내요.`}</p><div class="actions">${actionBtn('closeModal','닫기',null)}</div>`)}
