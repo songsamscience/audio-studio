@@ -28,7 +28,7 @@ class StaticHandler(SimpleHTTPRequestHandler):
             "style-src 'self' 'unsafe-inline'; font-src 'self'; "
             "img-src 'self' data: blob:; media-src 'self' blob:; "
             "worker-src 'self' blob:; connect-src 'self' blob:; "
-            "object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'",
+            "object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'",
         )
         super().end_headers()
 
@@ -50,7 +50,7 @@ def main():
     directory = Path(__file__).resolve().parent
     handler = partial(StaticHandler, directory=str(directory))
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
-        print(f"송쌤과학 음원 변환 스튜디오: http://127.0.0.1:{args.port}", flush=True)
+        print(f"송쌤과학 사운드랩: http://127.0.0.1:{args.port}", flush=True)
         print("정적 실행 파일만 제공합니다. 사용자 음원은 이 서버로 전송하지 않습니다.", flush=True)
         print("종료: Ctrl+C", flush=True)
         try:

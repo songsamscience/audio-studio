@@ -1,6 +1,8 @@
-# 송쌤과학 음원 변환 스튜디오
+# 송쌤과학 사운드랩
 
-지정된 제작 프롬프트와 도구 사이트 디자인 시스템(V1.1)을 바탕으로 만든 주황색 작업대형 사이트입니다. 밝은/어두운 화면, 한국어 UI, 휴대폰 레이아웃을 제공합니다. v1.2부터 18가지 출력 형식(음원 16 + 영상 2)과 첫 화면의 「모든 오디오 변환」 카탈로그를 제공합니다.
+> 옛 이름: 송쌤과학 음원 변환 스튜디오. 주소(`audio-studio`)는 그대로입니다.
+
+송쌤과학 자료 만들기 묶음의 디자인 기준(V2.0 — 페이퍼로지 글꼴, 호박색 작업대형)으로 만든 사이트입니다. 밝은/어두운 화면, 한국어 UI, 휴대폰 레이아웃을 제공하고, 비디오랩·레코드랩과 파일을 바로 주고받습니다. v1.2부터 18가지 출력 형식(음원 16 + 영상 2)과 첫 화면의 「모든 오디오 변환」 카탈로그를 제공합니다.
 
 ## 바로 쓰기
 
@@ -92,6 +94,20 @@ python3 serve.py
 4단계 2트랙·덕킹·저장 속도/피치·오프라인 자원을 구현했으며 장치별 호환성 및 최종 통합 검증은 완료 항목으로 표시하지 않습니다.
 
 ## 변경 이력
+
+### v2.0.0 (2026-12-26) — 사운드랩 · 새 디자인 · 다른 도구와 주고받기
+
+- **이름**: 「송쌤과학 음원 변환 스튜디오」 → 「송쌤과학 사운드랩」. 주소와 저장소 이름(`audio-studio`)은 그대로입니다.
+- **새 디자인**: 자료 만들기 묶음 공통 기준(V2.0). 글꼴은 페이퍼로지(굵기 300·400·500·700·800), 도구 색은 호박색, 머리 막대 52px + 왼쪽 도구 레일 208px + 설정 칸 300px + 무대. 머리 막대에는 「보내기」와 주 단추 「변환하고 저장」 하나만 두고, 일괄 변환·작업 설정·작업 비우기·도움말은 레일 아래로 옮겼습니다. 좁은 화면에서는 레일이 서랍이 되고 브랜드는 아래 띠로 내려갑니다. 영문 대문자 소제목을 모두 한글로 바꿨습니다.
+- **보내기**: 머리 막대 「보내기」 → 「비디오랩 소리 줄에 놓기」. 지금 설정대로 만든 소리를 내 컴퓨터에 저장하지 않고 비디오랩으로 넘깁니다(영상으로 만드는 설정이면 MP3로 바꿔 보냄). 이렇게 만든 결과는 결과 카드에 「아직 저장하지 않았어요」로 표시되고 「저장」을 누르면 파일이 됩니다.
+- **받기**: 레코드랩이 보낸 녹음(`open`), 비디오랩이 보낸 영상(`extract-audio`)을 바로 엽니다. 다른 작업 중이면 받지 않고 까닭을 알려 줍니다.
+- **`?embed=1`**: 통합 프로그램 안에서는 브랜드·채널·테마 단추·바닥글을 숨기고 기능은 그대로 둡니다. 좁은 화면에서는 동작 막대가 아래에 붙습니다.
+- **간단한 녹음 + 레코드랩 안내**: 마이크 녹음은 그대로 두되, 영상에 넣을 목소리는 레코드랩에서 하도록 안내와 「레코드랩 열기」 단추를 붙였습니다.
+- **넣는 방법 추가**: `Ctrl/Cmd+V`로 복사해 둔 소리·영상 파일 붙여 넣기, `Ctrl/Cmd+O` 파일 열기, `F1` 도움말, `D` 밝은·어두운 화면.
+- **설치판 연결 지점**(웹에서는 「설치판」 표시와 까닭만 보임): 일괄 변환 「폴더째 넣기」(`files.folder`), 마이크 녹음 「컴퓨터 소리 녹음」(`capture.systemAudio`). 큰 파일 빠른 변환(`media.ffmpeg`)은 아직 연결하지 않았습니다.
+- **테마 저장 이름**: `ss.theme` → 묶음 공통 `ssw-theme`(옛 값은 한 번 읽어 옮김). 다른 송쌤과학 도구와 테마가 함께 바뀝니다.
+- **어려운 말 정리**: 「재인코딩 없이」 → 「다시 압축하지 않고」 등.
+- 변환 엔진(`engine.js` · `engine-worker.js` · `model.js` · `vendor/`)은 바꾸지 않았습니다. 수정 전 원본은 `archive-v1.4.2/`.
 
 ### v1.4.2 (2026-11-05) — 점검 수정
 
@@ -221,14 +237,17 @@ python3 serve.py
 
 ## 개인정보·오프라인
 
-파일과 결과, 원본 파일명·메타데이터는 외부 서비스로 전송하지 않습니다. 외부 API·분석 스크립트·CDN 실행 의존성을 사용하지 않습니다. 로컬스토리지는 테마(`ss.theme`), 직접 저장한 보정 프리셋(`ss.audio.presets`), 마지막 출력 설정(`ss.audio.output`, 제목·제작자 등 내용 태그 제외)만 보관합니다. 원본과 결과, 영상 배경 그림은 메모리(브라우저가 관리하는 임시 Blob 포함)에서 다루며 IndexedDB/서비스 워커 캐시에 저장하지 않습니다. 긴 변환의 작업 파일만 작업하는 동안 OPFS(`audio-studio-scratch` 폴더)에 두었다가 끝나면 지우고, 남은 것은 다음 실행 때 지웁니다. 이 파일도 기기 밖으로 나가지 않습니다.
+파일과 결과, 원본 파일명·메타데이터는 외부 서비스로 전송하지 않습니다. 외부 API·분석 스크립트·CDN 실행 의존성을 사용하지 않습니다(글꼴도 `fonts/` 폴더에서 읽습니다). 로컬스토리지는 테마(`ssw-theme`, 송쌤과학 도구들이 함께 씀), 직접 저장한 보정 프리셋(`ss.audio.presets`), 마지막 출력 설정(`ss.audio.output`, 제목·제작자 등 내용 태그 제외)만 보관합니다. 원본과 결과, 영상 배경 그림은 메모리(브라우저가 관리하는 임시 Blob 포함)에서 다루며 서비스 워커 캐시에 저장하지 않습니다. 「보내기」로 다른 도구(새 탭)에 넘길 때만 그 결과 파일 하나를 같은 출처의 IndexedDB(`ss-handoff`)에 잠깐 담고, 받는 도구가 꺼내 가면 바로 지웁니다. 이때도 파일은 기기 밖으로 나가지 않습니다. 긴 변환의 작업 파일만 작업하는 동안 OPFS(`audio-studio-scratch` 폴더)에 두었다가 끝나면 지우고, 남은 것은 다음 실행 때 지웁니다. 이 파일도 기기 밖으로 나가지 않습니다.
 
 도움말의 ‘오프라인 사용 준비’로 정적 실행 자원을 캐시합니다. 모든 자원이 준비된 뒤에만 완료를 표시합니다. 브라우저 캐시 삭제/용량 제한에 따라 다시 준비해야 할 수 있습니다. 자동 업데이트로 작업을 강제 새로고침하지 않습니다. ‘앱 자원 캐시 지우기’는 프로그램 캐시를, ‘작업 데이터 지우기’는 현재 메모리 작업을 정리합니다. 이미 다운로드한 파일을 삭제하거나 기기의 메모리를 보안 소거하는 기능은 아닙니다.
 
 ## 개발 구조
 
-- `index.html`, `style.css`, `theme.js`: 화면·주황색 디자인 토큰·테마.
-- `app.js`: UI, 재생, 파형, 작업 연결, 녹음·일괄·프로젝트.
+- `index.html`, `style.css`: 화면. 색·글자·간격은 `songsam-ui.css`의 `--ss-*` 토큰만 씁니다.
+- `songsam-ui.css`, `songsam-ui.js`: 자료 만들기 묶음 공용 화면 파일의 사본(토큰·단추·테마·다른 도구와 주고받기). 공통 폴더의 원본이 바뀌면 다시 복사하고, 글꼴 주소만 `./fonts/`로 바꿉니다.
+- `fonts/`: 페이퍼로지 여섯 굵기(woff2)와 라이선스(`OFL.txt`).
+- `theme.js`: 옛 테마 저장 값(`ss.theme`)을 `ssw-theme`로 옮기는 한 줄. 테마 바꾸기는 `songsam-ui.js`가 합니다.
+- `app.js`: UI, 재생, 파형, 작업 연결, 녹음·일괄·프로젝트, 다른 도구와 주고받기(파일 끝의 「다른 도구와 주고받기」 묶음).
 - `model.js`: 비파괴 편집 상태, 이력, 시간 매핑, JSON 스키마.
 - `engine.js`: 순차 작업 큐, Worker 수명·취소, 원본 재연결, 재생용 소리 조각(`PcmTrack`).
 - `engine-worker.js`: FFmpeg 필터 그래프·분석·인코딩, OPFS 작업 파일, 소리를 조각·파형·음량 표로 내보내는 출력.
@@ -237,7 +256,7 @@ python3 serve.py
 - `serve.py`: 업로드 기능 없는 정적 파일 서버.
 - `tests/engine-caps.html` + `engine-caps.js` + `engine-caps-worker.js`: 번들 코어가 실제로 지원하는 인코더·먹서·필터 목록과 후보 형식의 실제 인코딩 시험(개발용, `#set2` `#set3`로 다른 시험 묶음). 새 형식을 추가하기 전에 여기서 먼저 확인하세요.
 - `tests/engine-suite.js`: 실제 Worker·WASM 엔진 점검(18가지 형식 인코딩·재디코딩, 영상, 거꾸로·채널·속도·음높이, 오류 복구, 취소 후 재연결, 편집본 B·무음 표, OPFS 작업 파일 정리 등 32개). `tests/engine-runner.html`을 열고 콘솔에서 `await runEngineSuite(fetchFixture)`(Playwright가 있으면 `tests/browser-engine.cjs`). 같은 출처에서 앱을 쓴 적이 있으면 로컬스토리지 항목 때문에 마지막 「자동 저장 없음」만 실패로 나옵니다.
-- `tests/app-smoke.js` · `tests/app-regression.js`: 앱 화면을 실제로 눌러 보는 전체 점검(21개)과 회귀 점검(18개). 실행 중인 앱 페이지에서 `tests/app-smoke.js`를 불러온 뒤 개발자 도구 콘솔에서 `await runSmoke()` 또는 `await runRegression()`.
+- `tests/app-smoke.js` · `tests/app-regression.js`: 앱 화면을 실제로 눌러 보는 전체 점검(21개)과 회귀 점검(29개). 두 점검은 각각 새로 고친 페이지에서 돌립니다. 실행 중인 앱 페이지에서 `tests/app-smoke.js`를 불러온 뒤 개발자 도구 콘솔에서 `await runSmoke()` 또는 `await runRegression()`.
 - `tests/model-test.cjs`: 편집 모델·엔진 그래프·인코더 옵션 테스트. Node.js가 있으면 `node tests/model-test.cjs`, 없으면 사이트 폴더에서 `python -m http.server 8852 --bind 127.0.0.1`을 실행하고 `http://127.0.0.1:8852/tests/model-test.html`을 엽니다(serve.py의 CSP는 테스트 실행을 막습니다). 제목이 PASS면 통과입니다.
 - `archive-v*/`: 각 판 수정 전 원본 백업(배포·저장소에는 필요 없음).
 - `docs/영상만들기_예시/`: 실제 앱으로 만든 영상 예시 3개(정지 화면 · 파형 애니메이션 · 세로 쇼츠)와 프레임 그림, 한눈에 보기(`0_영상만들기_한눈에.png`). 배포에는 필요 없음.
@@ -248,8 +267,8 @@ python3 serve.py
 
 Worker/JS MIME은 `text/javascript`, WASM은 `application/wasm`, WOFF2는 `font/woff2`로 제공합니다. HTTPS를 사용하면 마이크와 서비스 워커를 사용할 수 있습니다. 현재 단일 스레드 엔진은 SharedArrayBuffer 및 COOP/COEP가 필수가 아닙니다. 향후 다중 스레드를 추가할 경우 `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Embedder-Policy: require-corp`와 `crossOriginIsolated`를 확인해야 합니다.
 
-CSP 예시는 serve.py에 포함되어 있습니다. script-src에는 self 및 wasm-unsafe-eval, worker-src에는 self/blob, media-src에는 self/blob가 필요합니다. 앱 수정 시 sw.js의 VERSION을 갱신해 엔진·앱 버전이 섞이지 않게 유지하세요.
+CSP 예시는 serve.py에 포함되어 있습니다(통합 프로그램이 같은 출처에서 담을 수 있게 `frame-ancestors 'self'`). script-src에는 self 및 wasm-unsafe-eval, worker-src에는 self/blob, media-src에는 self/blob가 필요합니다. 앱 수정 시 sw.js의 VERSION을 갱신해 엔진·앱 버전이 섞이지 않게 유지하세요.
 
 ## 라이브러리·고지
 
-@ffmpeg/core 0.12.10 (FFmpeg 5.1.4 기반 단일 스레드 WebAssembly, GPL-2.0-or-later), Pretendard Variable 1.3.9 (SIL Open Font License 1.1)를 같은 사이트에서 제공합니다. 정확한 대응 소스 위치는 THIRD_PARTY_NOTICES.md, 라이선스 전문은 licenses/ 폴더에 있습니다. FFmpeg 및 포함 코덱은 해당 원본 라이선스 조건을 따릅니다. licenses/ 폴더, vendor/PRETENDARD-LICENSE.txt, THIRD_PARTY_NOTICES.md를 유지하세요. 사용자 음원 저작권은 해당 권리자에게 있습니다.
+@ffmpeg/core 0.12.10 (FFmpeg 5.1.4 기반 단일 스레드 WebAssembly, GPL-2.0-or-later), Paperlogy(페이퍼로지, SIL Open Font License 1.1), Pretendard Variable 1.3.9 (SIL Open Font License 1.1)를 같은 사이트에서 제공합니다. 정확한 대응 소스 위치는 THIRD_PARTY_NOTICES.md, 라이선스 전문은 licenses/ 폴더에 있습니다. FFmpeg 및 포함 코덱은 해당 원본 라이선스 조건을 따릅니다. licenses/ 폴더, fonts/OFL.txt, vendor/PRETENDARD-LICENSE.txt, THIRD_PARTY_NOTICES.md를 유지하세요. 사용자 음원 저작권은 해당 권리자에게 있습니다.

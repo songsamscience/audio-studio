@@ -1,12 +1,13 @@
 /* Register only after the user explicitly chooses offline preparation.
  * Bump VERSION whenever any app/engine asset changes. No media is cached. */
-const VERSION = 'songsam-audio-static-v1.4.2';
+const VERSION = 'songsam-audio-static-v2.0.0';
 const PREFIX = 'songsam-audio-static-';
 const FILES = [
   'index.html', 'style.css', 'theme.js', 'app.js', 'model.js', 'engine.js',
-  'engine-worker.js',
+  'engine-worker.js', 'songsam-ui.css', 'songsam-ui.js',
   'vendor/ffmpeg-core.js', 'vendor/ffmpeg-core.wasm',
-  'vendor/PretendardVariable.woff2',
+  'fonts/Paperlogy-3Light.woff2', 'fonts/Paperlogy-4Regular.woff2', 'fonts/Paperlogy-5Medium.woff2',
+  'fonts/Paperlogy-7Bold.woff2', 'fonts/Paperlogy-8ExtraBold.woff2', 'fonts/Paperlogy-9Black.woff2',
 ];
 const URLS = FILES.map(path => new URL(path, self.registration.scope).href);
 const ALLOWED = new Set(URLS);
