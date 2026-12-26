@@ -13,6 +13,7 @@
 <script src="theme.js"></script>
 <link rel="stylesheet" href="songsam-ui.css">
 <script src="songsam-ui.js"></script>
+<script src="songsam-news.js"></script><script src="news.js"></script>
 <link rel="stylesheet" href="style.css">
 <script defer src="model.js"></script><script defer src="engine.js"></script><script defer src="app.js"></script>
 </head>
@@ -22,6 +23,7 @@
 <span data-ss-brand data-ss-standalone></span>
 <span class="ss-vr" data-ss-standalone aria-hidden="true"></span>
 <a class="ss-bar__tool" href="#" data-action="home" data-ss-standalone title="처음 도구(음원 변환)로"><span class="ss-mark ss-mark--sm" data-ss-icon="audio"></span><span class="ss-bar__name">사운드랩</span></a>
+<button type="button" class="ss-only-wide" data-ss-news data-ss-standalone></button>
 <button class="ss-btn ss-btn--icon ss-only-narrow" data-ss-toggle="rail" aria-label="도구 고르기" title="도구 고르기"><span data-ss-icon="tools"></span></button>
 <button class="file-current" data-action="open" title="다른 파일 열기 (Ctrl+O)"><span data-icon="folder"></span><strong id="topFile">파일을 선택해 주세요</strong><span class="pill" id="filePill">파일 선택 대기</span></button>
 <span class="ss-bar__acts">
@@ -48,7 +50,7 @@
 <button class="ss-rail__item nav-item" data-tool="batch"><span data-icon="files"></span><span>일괄 변환</span><kbd class="ss-kbd">8</kbd></button></div>
 <div class="ss-rail__foot rail-bottom">
 <button class="ss-btn ss-btn--block rail-open" data-action="open" title="새 파일 열기 (Ctrl+O)"><span data-icon="folder"></span><span>새 파일 열기</span></button>
-<div class="rail-mini"><button class="text-btn" data-action="project">작업 설정</button><button class="text-btn" data-action="clear" title="작업 데이터 지우기">작업 비우기</button><button class="text-btn" data-action="help">도움말</button></div>
+<div class="rail-mini"><button class="text-btn" data-action="project">작업 설정</button><button class="text-btn" data-action="clear" title="작업 데이터 지우기">작업 비우기</button><button class="text-btn" data-action="help">도움말</button><span class="rail-news"><button type="button" data-ss-news></button></span></div>
 <button class="rail-note" data-action="privacy"><span data-icon="lock"></span><span>파일은 내 기기에서만 처리해요</span></button>
 </div>
 </aside>

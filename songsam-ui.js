@@ -1,4 +1,4 @@
-/* 가져온 날: 2026-12-26 (공통 폴더 songsam-ui.js V2.1.0, 고치지 않음) */
+/* 가져온 날: 2026-12-26 (공통 폴더 songsam-ui.js V2.3.0, 고치지 않음) */
 /* 송쌤과학 자료 만들기 묶음 — songsam-ui.js  V2.1.0 (2026-12-26 · 도구 8종)
  * 의존성 없음 · 일반 <script>로 동작(모듈 아님). <head>에서 불러오면 첫 칠 전에 테마를 맞춘다.
  * window.SongsamUI = { BRAND, tool(), icon(), theme, toast(), mount(), link, env }
@@ -26,6 +26,13 @@
       { id: 'gif', name: '송쌤과학 모션랩', short: 'GIF', tagline: '화면 녹화·사진 여러 장을 움직이는 GIF로' },
       { id: 'voice', name: '송쌤과학 보이스랩', short: '목소리', tagline: '글을 넣으면 AI 목소리가 읽어 주는 음원으로' },
       { id: 'prompt', name: '송쌤과학 프롬프트랩', short: '프롬프트', tagline: '가상실험실을 만들어 달라는 AI 요청 글 짜기' }
+    ],
+    work: [   /* 수업·평가 도구 (2.2.0) — 랩스테이션 목록에는 넣지 않는다 */
+      { id: 'class', name: '송쌤과학 교실도우미랩', short: '교실', tagline: '자리·모둠·뽑기·타이머를 한 화면에서' },
+      { id: 'dbot', name: '송쌤과학 디벗도우미랩', short: '디벗', tagline: '디벗 기기 업무를 순서대로' },
+      { id: 'score', name: '송쌤과학 스코어랩', short: '배점', tagline: '정기시험 배점과 정답 분포 맞추기' },
+      { id: 'essay', name: '송쌤과학 서논술평가랩', short: '서논술', tagline: '서·논술형 평가 계획부터 문항·채점기준까지' },
+      { id: 'sgb', name: '송쌤과학 만능생기부랩', short: '생기부', tagline: '생기부 문구를 쓰는 AI 지침 만들기와 글자수 검사' }
     ]
   };
   var ICONS = {
@@ -41,6 +48,11 @@
     stop: 'M6 6h12v12H6z',
     chevron: 'M9 6l6 6-6 6',
     prompt: 'M5 5h14v10h-8l-4 4v-4H5z M9 9h6 M9 12h4',
+    class: 'M3 5h18v11H3z M9 20l3-4 3 4 M7 9h6 M7 12h4',
+    dbot: 'M6 3h12v18H6z M11 18h2',
+    score: 'M3 20h18 M6 20v-8 M11 20V5 M16 20v-6 M20 9l-3-3 M17 9l3-3',
+    essay: 'M4 20l1-4L16.5 4.5l3 3L8 19z M14 7l3 3 M12 20h8',
+    sgb: 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z M12 8.5a1.8 1.8 0 1 0 .01 0 M8.5 15.5a3.5 3.5 0 0 1 7 0',
     download: 'M12 4v11 M7.5 11l4.5 4.5 4.5-4.5 M5 20h14',
     flask: 'M9 3h6 M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3 M7.5 15h9',
     sun: 'M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.4 1.4 M17.6 17.6L19 19 M19 5l-1.4 1.4 M6.4 17.6L5 19',
@@ -71,6 +83,7 @@
   }
   function tool(id) {
     for (var i = 0; i < BRAND.tools.length; i++) if (BRAND.tools[i].id === id) return BRAND.tools[i];
+    for (i = 0; i < BRAND.work.length; i++) if (BRAND.work[i].id === id) return BRAND.work[i];
     return null;
   }
   function brandHTML() {
@@ -241,5 +254,5 @@
   });
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', function () { mount(); }); else mount();
 
-  var SongsamUI = w.SongsamUI = { version: '2.1.0', BRAND: BRAND, ICONS: ICONS, env: env, urls: {}, tool: tool, icon: icon, theme: theme, toast: toast, mount: mount, link: link };
+  var SongsamUI = w.SongsamUI = { version: '2.3.0', BRAND: BRAND, ICONS: ICONS, env: env, urls: {}, tool: tool, icon: icon, theme: theme, toast: toast, mount: mount, link: link };
 })(window, document);

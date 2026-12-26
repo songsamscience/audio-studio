@@ -1,9 +1,9 @@
-/* 가져온 날: 2026-12-26 (공통 폴더 songsam-ui.css V2.1.0). 사운드랩은 오프라인 준비와 엄격한 CSP(font-src self) 때문에 글꼴 주소 머리만 ./fonts/ 로 바꿨다. 쓰는 굵기 300·400·500·700·800·900만 담았다. */
+/* 가져온 날: 2026-12-26 (공통 폴더 songsam-ui.css V2.3.0). 사운드랩은 오프라인 준비와 엄격한 CSP(font-src self) 때문에 글꼴 주소 머리만 ./fonts/ 로 바꿨다. 쓰는 굵기 300·400·500·700·800·900만 담았다. */
 /* ==========================================================================
    송쌤과학 자료 만들기 묶음 — songsam-ui.css  V2.1.0 (2026-12-26 · 도구 8종)
    기준 문서: 디자인기준_V2.0.md · 이름과 색의 출처: brand.json
    · 모든 클래스·변수는 ss- 접두사. 바깥 의존 없음(글꼴 파일만 내려받음).
-   · 테마: <html data-theme="light|dark">, 도구 색: data-ss-tool="image|pdf|audio|mic|video|gif|voice|prompt|suite|ytdl"
+   · 테마: <html data-theme="light|dark">, 도구 색: data-ss-tool="image|pdf|audio|mic|video|gif|voice|prompt|suite|ytdl|class|dbot|score|essay|sgb"
    · 단일 HTML에는 이 파일을 통째로 <style> 안에 붙여 넣는다.
    ========================================================================== */
 
@@ -48,6 +48,12 @@
 [data-ss-tool="voice"] {--ss-a-l:#A8247A;--ss-a-d:#F598CF}
 [data-ss-tool="prompt"]{--ss-a-l:#0A7480;--ss-a-d:#62D2DC}
 [data-ss-tool="ytdl"]  {--ss-a-l:#4A5578;--ss-a-d:#AEBBE6}
+/* 수업·평가 도구 (2.2.0) */
+[data-ss-tool="class"]{--ss-a-l:#1F6A4C;--ss-a-d:#8AD3AE}
+[data-ss-tool="dbot"]{--ss-a-l:#1F6485;--ss-a-d:#8FCBEA}
+[data-ss-tool="score"]{--ss-a-l:#3F4BC2;--ss-a-d:#AAB5FF}
+[data-ss-tool="essay"]{--ss-a-l:#A5421C;--ss-a-d:#FFB293}
+[data-ss-tool="sgb"]{--ss-a-l:#8E2C52;--ss-a-d:#F2A2BE}
 
 /* 밝은 화면(기본) — 무광 종이 + 먹 */
 :root,html[data-theme="light"]{
@@ -95,7 +101,7 @@ html[data-theme="dark"],html[data-theme="dark"] [data-ss-tool]{
 .ss-root,.ss-root *,.ss-root *::before,.ss-root *::after{box-sizing:border-box}
 html:has(> .ss-root),html.ss-root{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .ss-root{margin:0;background:var(--ss-s0);color:var(--ss-t1);accent-color:var(--ss-accent);
-  font:var(--ss-w-body) var(--ss-fs-body)/1.65 var(--ss-font);font-synthesis:none;letter-spacing:-.005em;
+  font:var(--ss-w-body) var(--ss-fs-body)/1.65 var(--ss-font);font-synthesis:none;letter-spacing:.022em;word-spacing:.05em;
   word-break:keep-all;overflow-wrap:break-word}
 html[data-theme="dark"] .ss-root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .ss-root :where(h1,h2,h3,h4,p,ul,ol,figure){margin:0;padding:0}
@@ -116,19 +122,19 @@ html[data-theme="dark"] .ss-root{-webkit-font-smoothing:antialiased;-moz-osx-fon
 .ss-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* 3. 글자 — 굵기 대비가 중심 ------------------------------------------------- */
-.ss-t-hero{font-size:var(--ss-fs-hero);font-weight:var(--ss-w-thin);line-height:1.18;letter-spacing:-.04em}
+.ss-t-hero{font-size:var(--ss-fs-hero);font-weight:var(--ss-w-thin);line-height:1.3;letter-spacing:.005em}
 .ss-t-hero b,.ss-t-hero strong{font-weight:var(--ss-w-black)}
-.ss-t-display{font-size:var(--ss-fs-display);font-weight:var(--ss-w-title);line-height:1.22;letter-spacing:-.035em}
+.ss-t-display{font-size:var(--ss-fs-display);font-weight:var(--ss-w-title);line-height:1.45;letter-spacing:.012em}
 .ss-t-display .ss-thin,.ss-t-title .ss-thin{font-weight:var(--ss-w-thin)}
-.ss-t-title{font-size:var(--ss-fs-title);font-weight:var(--ss-w-title);line-height:1.28;letter-spacing:-.03em}
-.ss-t-head{font-size:var(--ss-fs-head);font-weight:var(--ss-w-strong);line-height:1.35;letter-spacing:-.02em}
-.ss-t-sub{font-size:var(--ss-fs-body);font-weight:var(--ss-w-strong);line-height:1.45;letter-spacing:-.01em}
+.ss-t-title{font-size:var(--ss-fs-title);font-weight:var(--ss-w-title);line-height:1.45;letter-spacing:.012em}
+.ss-t-head{font-size:var(--ss-fs-head);font-weight:var(--ss-w-strong);line-height:1.45;letter-spacing:.028em}
+.ss-t-sub{font-size:var(--ss-fs-body);font-weight:var(--ss-w-strong);line-height:1.55;letter-spacing:.028em}
 .ss-t-body{font-size:var(--ss-fs-body);font-weight:var(--ss-w-body);line-height:1.65;color:var(--ss-t2)}
-.ss-t-ui{font-size:var(--ss-fs-ui);font-weight:var(--ss-w-label);line-height:1.5;letter-spacing:.005em}
-.ss-t-cap{font-size:var(--ss-fs-cap);font-weight:var(--ss-w-label);line-height:1.5;letter-spacing:.01em;color:var(--ss-t2)}
+.ss-t-ui{font-size:var(--ss-fs-ui);font-weight:var(--ss-w-label);line-height:1.6;letter-spacing:.03em}
+.ss-t-cap{font-size:var(--ss-fs-cap);font-weight:var(--ss-w-label);line-height:1.6;letter-spacing:.03em;color:var(--ss-t2)}
 .ss-t-eyebrow{font-size:var(--ss-fs-cap);font-weight:var(--ss-w-title);line-height:1.4;letter-spacing:.04em;color:var(--ss-accent)}
 /* 큰 숫자 — 얇게(200). 32px 미만에서는 쓰지 않는다 */
-.ss-figure{font-size:40px;font-weight:var(--ss-w-hair);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ss-t2)}
+.ss-figure{font-size:40px;font-weight:var(--ss-w-hair);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--ss-t2)}
 .ss-figure--value{font-weight:var(--ss-w-black);color:var(--ss-t1)}
 .ss-figure small{font-size:.4em;font-weight:var(--ss-w-label);letter-spacing:0;margin-left:.2em;color:var(--ss-t2)}
 .ss-muted{color:var(--ss-t2)} .ss-accent-ink{color:var(--ss-accent)}
@@ -145,7 +151,7 @@ html[data-theme="dark"] .ss-root{-webkit-font-smoothing:antialiased;-moz-osx-fon
 .ss-brand{display:inline-flex;align-items:center;gap:var(--ss-2);flex:none}
 .ss-brand__chip{display:grid;place-items:center;width:27px;height:27px;border-radius:var(--ss-r-2);background:var(--ss-brand-pink);color:var(--ss-brand-ink)}
 .ss-brand__chip .ss-ico{width:16px;height:16px}
-.ss-brand__word{font-size:13px;font-weight:var(--ss-w-strong);letter-spacing:-.01em;color:var(--ss-t1);white-space:nowrap}
+.ss-brand__word{font-size:13px;font-weight:var(--ss-w-strong);letter-spacing:.028em;color:var(--ss-t1);white-space:nowrap}
 .ss-brand__ch{display:inline-flex;gap:0;align-items:center}
 .ss-ch{display:grid;place-items:center;width:34px;height:34px;border-radius:var(--ss-r-2);transition:background var(--ss-dur-fast)}
 .ss-ch:hover{background:var(--ss-s2)}
@@ -224,7 +230,7 @@ html[data-theme="dark"] .ss-ch--ig{color:#FF7DB8}
 /* 끌어 놓는 칸 · 빈 상태 */
 .ss-drop{display:grid;justify-items:center;align-content:center;gap:var(--ss-3);padding:var(--ss-8) var(--ss-5);border:2px dashed var(--ss-l2);border-radius:var(--ss-r-3);background:var(--ss-s1);text-align:center;transition:border-color var(--ss-dur-fast),background var(--ss-dur-fast)}
 .ss-drop[data-ss-over],.ss-drop:hover{border-color:var(--ss-accent);background:var(--ss-accent-soft)}
-.ss-drop__title{font-size:var(--ss-fs-title);font-weight:var(--ss-w-thin);letter-spacing:-.03em;line-height:1.3}
+.ss-drop__title{font-size:var(--ss-fs-title);font-weight:var(--ss-w-thin);letter-spacing:.012em;line-height:1.45}
 .ss-drop__title b{font-weight:var(--ss-w-title)}
 /* 진행 */
 .ss-progress{height:6px;border-radius:var(--ss-r-full);background:var(--ss-s2);overflow:hidden}
@@ -246,7 +252,7 @@ html[data-theme="dark"] .ss-ch--ig{color:#FF7DB8}
 /* 8. 머리 막대(한 줄) -------------------------------------------------------- */
 .ss-bar{display:flex;align-items:center;gap:var(--ss-3);height:var(--ss-bar-h);padding:0 var(--ss-4);background:var(--ss-s1);border-bottom:1px solid var(--ss-l1);min-width:0}
 .ss-bar__tool{display:inline-flex;align-items:center;gap:var(--ss-2);flex:none;min-width:0}
-.ss-bar__name{font-size:17px;font-weight:var(--ss-w-title);letter-spacing:-.03em;white-space:nowrap}
+.ss-bar__name{font-size:17px;font-weight:var(--ss-w-title);letter-spacing:.028em;white-space:nowrap}
 .ss-bar__ctx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--ss-fs-ui);font-weight:var(--ss-w-body);color:var(--ss-t2)}
 .ss-bar__acts{display:flex;align-items:center;gap:var(--ss-2);flex:none;margin-left:auto}
 /* 휴대폰 맨 아래 브랜드 띠(≤36px) */
@@ -307,7 +313,7 @@ html[data-theme="dark"] .ss-ch--ig{color:#FF7DB8}
 .ss-toolcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px var(--ss-3);align-items:center;padding:var(--ss-4);border:1px solid var(--ss-l1);border-radius:var(--ss-r-3);background:var(--ss-s1);text-align:left;cursor:pointer;transition:border-color var(--ss-dur-fast),transform var(--ss-dur-fast) var(--ss-ease-out),box-shadow var(--ss-dur-fast)}
 .ss-toolcard:hover{border-color:var(--ss-accent);transform:translateY(-2px);box-shadow:var(--ss-shadow-2)}
 .ss-toolcard .ss-mark{grid-row:1/3}
-.ss-toolcard__name{font-size:var(--ss-fs-body);font-weight:var(--ss-w-strong);letter-spacing:-.015em;color:var(--ss-t1)}
+.ss-toolcard__name{font-size:var(--ss-fs-body);font-weight:var(--ss-w-strong);letter-spacing:.028em;color:var(--ss-t1)}
 .ss-toolcard__desc{font-size:var(--ss-fs-ui);font-weight:var(--ss-w-body);color:var(--ss-t2);line-height:1.45}
 .ss-toolcard>.ss-desk{position:absolute;top:10px;right:10px}
 
@@ -317,9 +323,9 @@ html[data-theme="dark"] .ss-ch--ig{color:#FF7DB8}
 .ss-index{display:grid;border-top:2px solid var(--ss-t1)}
 .ss-index__row{display:grid;grid-template-columns:46px 32px minmax(0,1fr) auto;align-items:center;gap:var(--ss-3);min-height:62px;padding:0 var(--ss-2);border:0;border-bottom:1px solid var(--ss-l1);background:transparent;text-align:left;cursor:pointer;transition:background var(--ss-dur-fast),padding var(--ss-dur-ui) var(--ss-ease-out)}
 .ss-index__row:hover{background:var(--ss-s1);padding-left:var(--ss-4)}
-.ss-index__no{font-size:30px;font-weight:var(--ss-w-hair);letter-spacing:-.04em;line-height:1;color:var(--ss-t2);font-variant-numeric:tabular-nums}
+.ss-index__no{font-size:30px;font-weight:var(--ss-w-hair);letter-spacing:0;line-height:1;color:var(--ss-t2);font-variant-numeric:tabular-nums}
 .ss-index__row:hover .ss-index__no{color:var(--ss-accent)}
-.ss-index__name{display:block;font-size:19px;font-weight:var(--ss-w-title);letter-spacing:-.03em;line-height:1.25;color:var(--ss-t1)}
+.ss-index__name{display:block;font-size:19px;font-weight:var(--ss-w-title);letter-spacing:.04em;line-height:1.35;color:var(--ss-t1)}
 .ss-index__desc{display:block;font-size:var(--ss-fs-ui);font-weight:var(--ss-w-body);color:var(--ss-t2);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ss-index__kind{font-size:var(--ss-fs-cap);font-weight:var(--ss-w-strong);color:var(--ss-accent)}
 .ss-recent{display:grid;gap:2px}
@@ -421,3 +427,6 @@ html[data-theme="dark"] .ss-ch--ig{color:#FF7DB8}
   .ss-toolcard:hover,.ss-btn:active{transform:none}
 }
 @media print{.ss-brand__ch,.ss-strip,.ss-dock,.ss-rail,.ss-toasts,.ss-bar__acts{display:none!important}}
+/* 글자 간격 (2.3.0, 2026-12-26 사용자: "글씨 디자인이 너무 다닥다닥이야") — 굵은 글자일수록 더 벌린다 */
+.ss-t-hero b,.ss-t-title b,.ss-drop__title b{letter-spacing:.028em}
+.ss-btn,.ss-seg>button{letter-spacing:.03em}

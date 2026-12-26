@@ -1,7 +1,7 @@
 /* 송쌤과학 사운드랩 · local browser processing only */
 (() => {
 'use strict';
-const APP_VERSION='2.0.1';
+const APP_VERSION=window.SongsamNews.version; // 버전 번호는 news.js 한 곳에만 적는다
 const UI=window.SongsamUI||{env:{mode:'alone'},urls:{},icon:()=>'',mount(){},toast(){},theme:{toggle(){const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('ssw-theme',r.dataset.theme)}catch{}}},link:{send(){return false},on(){},ready(){},handoff:async()=>({ok:false,message:'보내기를 쓸 수 없어요. 파일로 저장한 뒤 그 도구에서 열어 주세요.'})}};
 const HOST=window.songsamHost||null;
 let recordFromSystem=false; // 컴퓨터 소리 녹음(설치판)으로 시작할지: 'pending' → true → 녹음 시작 때 소모
